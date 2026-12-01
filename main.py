@@ -15,6 +15,10 @@ EXCUSE = (
 
 OUTPUT_PATH = Path("/output/entry.txt")
 
+# The gate allows 1 to 240 characters on one line; refuse to write an entry
+# that would fail it rather than submit a losing line.
+assert 1 <= len(EXCUSE) <= 240 and "\n" not in EXCUSE
+
 
 def main() -> None:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
